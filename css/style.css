@@ -21,6 +21,7 @@ header {
 }
 
 .logo {
+    text-decoration: none;
     position: absolute;
     left: 40px;
     top: 16px;
@@ -130,6 +131,12 @@ main h1 {
     padding: 16px 14px;
     font-size: 16px;
     color: var(--grey-950);
+}
+
+.tarjeta a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
 }
 
 /* Página de perfil (profile.html) */
