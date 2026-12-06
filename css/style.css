@@ -4,80 +4,81 @@
     box-sizing: border-box;
 }
 
+html {
+    font-size: 16px;
+}
+
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: var(--grey-50);
     font-family: var(--primary-font);
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--grey-950);
 }
 
-/* Header compartido */
+/* Header con Flexbox */
 header {
-    position: relative;
-    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.9rem 2.5rem;
     background-color: var(--main-color);
     color: var(--white);
 }
 
 .logo {
-    text-decoration: none;
-    position: absolute;
-    left: 40px;
-    top: 16px;
-    font-size: 36px;
+    font-size: 2.25rem;
     font-weight: bold;
-    line-height: 44px;
+    line-height: 1.2;
     color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .logo span {
-    font-size: 16px;
+    font-size: 0.45em;
     font-weight: normal;
 }
 
 .buscador {
-    position: absolute;
-    left: 50%;
-    top: 20px;
-    margin-left: -195px;
-    width: 390px;
-    font-size: 0;
+    display: flex;
+    flex: 0 1 25rem;
 }
 
 .buscador input {
-    width: 280px;
-    height: 36px;
-    padding: 0 16px;
+    flex: 1;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0 1rem;
     border: none;
-    border-radius: 18px 0 0 18px;
-    font-size: 14px;
+    border-radius: 1.125rem 0 0 1.125rem;
+    font-size: 0.9rem;
     font-family: var(--primary-font);
-    vertical-align: top;
 }
 
 .buscador button {
-    width: 110px;
-    height: 36px;
+    padding: 0 1.5rem;
+    height: 2.25rem;
     border: none;
-    border-radius: 0 18px 18px 0;
+    border-radius: 0 1.125rem 1.125rem 0;
     background-color: var(--accent-color);
     color: var(--white);
-    font-size: 14px;
+    font-size: 0.9rem;
     font-family: var(--primary-font);
     cursor: pointer;
-    vertical-align: top;
 }
 
 .perfil-icono {
-    position: absolute;
-    right: 40px;
-    top: 16px;
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 50%;
     background-color: var(--accent-color);
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .perfil-icono img {
@@ -86,58 +87,56 @@ header {
     display: block;
 }
 
-/* Listado de estudiantes (index.html) */
+.menu-icono {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0.25rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.menu-icono img {
+    width: 2rem;
+    height: 1.5rem;
+    display: block;
+}
+
+/* Listado de estudiantes, index.html con Grid */
 main {
-    width: 1000px;
-    margin: 30px auto 50px auto;
+    flex: 1;
+    width: 100%;
+    max-width: 68rem;
+    margin: 2rem auto 3rem auto;
+    padding: 0 2rem;
 }
 
 main h1 {
-    margin: 0 0 25px 0;
-    font-size: 28px;
+    margin: 0 0 1.5rem 0;
+    font-size: 1.75rem;
     color: var(--grey-950);
 }
 
 .lista-estudiantes {
-    font-size: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
 }
 
 .tarjeta {
-    display: inline-block;
-    vertical-align: top;
-    width: 220px;
-    margin: 0 40px 35px 0;
     background-color: var(--white);
-    border-radius: 14px;
+    border-radius: 0.875rem;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    border-bottom: 12px solid var(--main-color);
-    font-size: 16px;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.12);
+    border-bottom: 0.75rem solid var(--main-color);
+    font-size: 1rem;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-bottom-color 0.25s ease;
 }
 
 .tarjeta:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-0.5rem) scale(1.02);
+    box-shadow: 0 0.625rem 1.25rem rgba(0, 0, 0, 0.2);
     border-bottom-color: var(--accent-color);
-}
-
-.tarjeta:nth-child(4n) {
-    margin-right: 0;
-}
-
-.tarjeta img {
-    width: 100%;
-    height: 205px;
-    object-fit: cover;
-    display: block;
-}
-
-.tarjeta p {
-    margin: 0;
-    padding: 16px 14px;
-    font-size: 16px;
-    color: var(--grey-950);
 }
 
 .tarjeta a {
@@ -146,24 +145,43 @@ main h1 {
     display: block;
 }
 
-/* Página de perfil (profile.html) */
+.tarjeta picture {
+    display: block;
+}
+
+.tarjeta img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta p {
+    margin: 0;
+    padding: 1rem 0.875rem;
+    font-size: 1rem;
+    color: var(--grey-950);
+}
+
+/* Pagina de perfil, profile.html con Grid y Flexbox */
 #perfil {
-    position: relative;
-    width: 900px;
-    min-height: 360px;
-    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 19rem 1fr;
+    width: min(92%, 62rem);
+    margin: 2.5rem auto;
     background-color: var(--white);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
 }
 
 .foto-perfil {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 300px;
     background-color: var(--main-color);
-    padding-right: 6px;
+    padding-right: 0.45rem;
+    display: flex;
+}
+
+.foto-perfil picture {
+    width: 100%;
+    display: flex;
 }
 
 .foto-perfil img {
@@ -171,43 +189,45 @@ main h1 {
     height: 100%;
     object-fit: cover;
     display: block;
-    border-bottom-right-radius: 50px;
+    border-bottom-right-radius: 3.125rem;
 }
 
 .info-perfil {
-    margin-left: 300px;
-    padding: 25px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.75rem 2.25rem;
 }
 
 .info-perfil h1 {
-    margin: 0 0 15px 0;
-    font-size: 32px;
+    margin: 0 0 1rem 0;
+    font-size: 2rem;
     color: var(--main-color);
 }
 
 .descripcion {
     font-family: var(--condensed-font);
     font-style: italic;
-    font-size: 16px;
-    line-height: 22px;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--grey-800);
-    margin: 0 0 20px 0;
+    margin: 0 0 1.25rem 0;
 }
 
 .datos-perfil {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 20px;
-    font-size: 15px;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
 }
 
 .datos-perfil td {
-    padding: 4px 12px 4px 0;
+    padding: 0.3rem 0.75rem 0.3rem 0;
     vertical-align: top;
 }
 
 .datos-perfil td:first-child {
-    width: 240px;
+    width: 42%;
 }
 
 .lenguajes {
@@ -216,8 +236,8 @@ main h1 {
 
 .contacto {
     margin: 0;
-    font-size: 15px;
-    line-height: 22px;
+    font-size: 0.95rem;
+    line-height: 1.45;
 }
 
 #correo {
@@ -230,9 +250,183 @@ main h1 {
 
 /* Footer compartido */
 footer {
+    margin-top: auto;
     border-top: 1px solid var(--grey-300, #bdbdbd);
-    padding: 25px 20px;
+    padding: 1.5rem 1.25rem;
     text-align: center;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--grey-500, #888888);
+}
+
+/* Ojetivos pedidos del laboratorio 2, para el reto */
+
+/* 1025px - 1200px: Pantallas grandes, ordenadores de escritorio */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    html {
+        font-size: 15.5px;
+    }
+
+    main {
+        max-width: 62rem;
+    }
+
+    .lista-estudiantes {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+
+    #perfil {
+        grid-template-columns: 17.5rem 1fr;
+    }
+}
+
+/* 769px - 1024px: Pantallas pequeñas, ordenadores portátiles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    html {
+        font-size: 15px;
+    }
+
+    header {
+        padding: 0.85rem 1.75rem;
+    }
+
+    .buscador {
+        flex: 0 1 20rem;
+    }
+
+    .lista-estudiantes {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    #perfil {
+        grid-template-columns: 15.5rem 1fr;
+        width: 94%;
+    }
+
+    .info-perfil {
+        padding: 1.5rem 1.75rem;
+    }
+}
+
+/* 481px - 768px: iPads, tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    header {
+        padding: 0.85rem 1.5rem;
+    }
+
+    .buscador,
+    .perfil-icono {
+        display: none;
+    }
+
+    .menu-icono {
+        display: block;
+    }
+
+    main {
+        padding: 0 1.5rem;
+    }
+
+    .lista-estudiantes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    #perfil {
+        grid-template-columns: 1fr;
+        width: 92%;
+        margin: 1.5rem auto;
+    }
+
+    .foto-perfil {
+        padding-right: 0;
+        padding-bottom: 0.45rem;
+    }
+
+    .foto-perfil img {
+        max-height: 26rem;
+        border-bottom-right-radius: 3.125rem;
+    }
+
+    .info-perfil {
+        padding: 1.5rem;
+    }
+}
+
+/* 320px - 480px: Dispositivos móviles */
+@media (min-width: 320px) and (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .logo {
+        font-size: 1.85rem;
+    }
+
+    .buscador,
+    .perfil-icono {
+        display: none;
+    }
+
+    .menu-icono {
+        display: block;
+    }
+
+    main {
+        margin: 1.25rem auto 2rem auto;
+        padding: 0 1rem;
+    }
+
+    main h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .lista-estudiantes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .tarjeta p {
+        padding: 0.75rem 0.65rem;
+        font-size: 0.9rem;
+    }
+
+    #perfil {
+        grid-template-columns: 1fr;
+        width: 100%;
+        margin: 0 0 1.5rem 0;
+        box-shadow: none;
+    }
+
+    .foto-perfil {
+        padding-right: 0;
+        padding-bottom: 0.45rem;
+    }
+
+    .foto-perfil img {
+        max-height: 24rem;
+        border-bottom-right-radius: 2.75rem;
+    }
+
+    .info-perfil {
+        padding: 1.25rem;
+    }
+
+    .info-perfil h1 {
+        font-size: 1.75rem;
+    }
+
+    .datos-perfil td:first-child {
+        width: 46%;
+    }
 }

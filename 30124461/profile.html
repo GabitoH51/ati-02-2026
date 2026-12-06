@@ -20,11 +20,18 @@
         <a class="perfil-icono" href="profile.html">
             <img src="../icon/userIcon.svg" alt="Mi Perfil">
         </a>
+
+        <button class="menu-icono" type="button" aria-label="Menú">
+            <img src="../icon/menuIcon.svg" alt="Menú">
+        </button>
     </header>
 
     <section id="perfil">
         <div class="foto-perfil">
-            <img src="30124461.jpeg" alt="Foto de Gabriel Herrera">
+            <picture>
+                <source media="(min-width: 769px)" srcset="30124461Big.jpg">
+                <img src="30124461Small.jpg" alt="Foto de Gabriel Herrera">
+            </picture>
         </div>
 
         <div class="info-perfil">
