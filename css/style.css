@@ -113,6 +113,13 @@ main h1 {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     border-bottom: 12px solid var(--main-color);
     font-size: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-bottom-color 0.25s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-bottom-color: var(--accent-color);
 }
 
 .tarjeta:nth-child(4n) {
