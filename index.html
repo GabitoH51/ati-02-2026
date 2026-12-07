@@ -3,72 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATI[UCV]Log</title>
+    <title></title>
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="conf/configES.json" defer></script>
+    <script src="js/index.js" defer></script>
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html">ATI<span>[UCV]</span>Log</a>
+        <a id="logo" class="logo" href="index.html"></a>
 
-        <form class="buscador">
-            <input type="text" placeholder="Nombre...">
-            <button type="submit">Buscar</button>
+        <form id="form-buscador" class="buscador">
+            <input id="input-buscador" type="text" placeholder="">
+            <button id="btn-buscar" type="submit"></button>
         </form>
 
-        <a class="perfil-icono" href="30124461/profile.html">
-            <img src="icon/userIcon.svg" alt="Mi Perfil">
+        <a id="link-perfil" class="perfil-icono" href="profile.html?ci=30124461">
+            <img id="img-perfil-icono" src="icon/userIcon.svg" alt="">
         </a>
 
-        <button class="menu-icono" type="button" aria-label="Menú">
+        <button id="btn-menu" class="menu-icono" type="button" aria-label="Menú">
             <img src="icon/menuIcon.svg" alt="Menú">
         </button>
     </header>
 
     <main>
-        <h1>Semestre 02-2026</h1>
-
-        <section class="lista-estudiantes">
-            <article class="tarjeta">
-                <a href="30124461/profile.html">
-                    <picture>
-                        <source media="(min-width: 769px)" srcset="30124461/30124461Big.jpg">
-                        <img src="30124461/30124461Small.jpg" alt="Gabriel Herrera">
-                    </picture>
-                    <p>Gabriel Herrera</p>
-                </a>
-            </article>
-
-            <article class="tarjeta">
-                <img src="Dummies/Dummy1.png" alt="Helena Torres">
-                <p>Helena Torres</p>
-            </article>
-
-            <article class="tarjeta">
-                <img src="Dummies/Dummy2.png" alt="Carlos Blanco">
-                <p>Carlos Blanco</p>
-            </article>
-
-            <article class="tarjeta">
-                <img src="Dummies/Dummy3.png" alt="Juan Gutierrez">
-                <p>Juan Gutierrez</p>
-            </article>
-
-            <article class="tarjeta">
-                <img src="Dummies/Dummy4.png" alt="Isabel Contreras">
-                <p>Isabel Contreras</p>
-            </article>
-
-            <article class="tarjeta">
-                <img src="Dummies/Dummy5.png" alt="Gabriel Vargas">
-                <p>Gabriel Vargas</p>
-            </article>
-        </section>
+        <h1 id="titulo-semestre"></h1>
+        <section id="lista-estudiantes" class="lista-estudiantes"></section>
     </main>
 
-    <footer>
-        Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados
-    </footer>
+    <footer id="footer"></footer>
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
+    <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a id="logo" class="logo" href="index.html"></a>
+
+        <form id="form-buscador" class="buscador">
+            <input id="input-buscador" type="text" placeholder="">
+            <button id="btn-buscar" type="submit"></button>
+        </form>
+
+        <a id="link-perfil" class="perfil-icono" href="profile.html?ci=30124461">
+            <img id="img-perfil-icono" src="icon/userIcon.svg" alt="">
+        </a>
+
+        <button id="btn-menu" class="menu-icono" type="button" aria-label="Menú">
+            <img src="icon/menuIcon.svg" alt="Menú">
+        </button>
+    </header>
+
+    <section id="perfil">
+        <div class="foto-perfil">
+            <picture id="foto-perfil-picture"></picture>
+        </div>
+
+        <div class="info-perfil">
+            <h1 id="perfil-nombre"></h1>
+            <p id="perfil-descripcion" class="descripcion"></p>
+
+            <table class="datos-perfil">
+                <tr>
+                    <td id="label-color"></td>
+                    <td id="valor-color"></td>
+                </tr>
+                <tr>
+                    <td id="label-libro"></td>
+                    <td id="valor-libro"></td>
+                </tr>
+                <tr>
+                    <td id="label-musica"></td>
+                    <td id="valor-musica"></td>
+                </tr>
+                <tr>
+                    <td id="label-videojuego"></td>
+                    <td id="valor-videojuego"></td>
+                </tr>
+                <tr class="lenguajes">
+                    <td id="label-lenguajes"></td>
+                    <td id="valor-lenguajes"></td>
+                </tr>
+            </table>
+
+            <p id="perfil-contacto" class="contacto"></p>
+        </div>
+    </section>
+
+    <footer id="footer"></footer>
+</body>
+</html>
