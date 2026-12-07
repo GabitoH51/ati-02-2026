@@ -1,12 +1,28 @@
-function cargarConfiguracionPerfil() {
+const IDIOMAS_VALIDOS = ["ES", "EN", "PT"];
+
+function obtenerIdioma() {
+    const params = new URLSearchParams(window.location.search);
+    const lang = (params.get("lang") || "ES").toUpperCase();
+    return IDIOMAS_VALIDOS.includes(lang) ? lang : "ES";
+}
+
+function cargarConfiguracionPerfil(lang) {
+    document.documentElement.lang = lang.toLowerCase();
+
     const logo = document.getElementById("logo");
     logo.innerHTML = `${config.site[0]}<span>${config.site[1]}</span>${config.site[2]}`;
+    logo.href = lang === "ES" ? "index.html" : `index.html?lang=${lang}`;
 
     const inputBuscador = document.getElementById("input-buscador");
     inputBuscador.placeholder = `${config.name}...`;
 
     const btnBuscar = document.getElementById("btn-buscar");
     btnBuscar.textContent = config.search;
+
+    const linkPerfil = document.getElementById("link-perfil");
+    linkPerfil.href = lang === "ES"
+        ? "profile.html?ci=30124461"
+        : `profile.html?ci=30124461&lang=${lang}`;
 
     const imgPerfilIcono = document.getElementById("img-perfil-icono");
     imgPerfilIcono.alt = config.profile;
@@ -76,9 +92,15 @@ function cargarPerfilPorCI(ci) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    cargarConfiguracionPerfil();
-
+    const lang = obtenerIdioma();
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "30124461";
-    cargarPerfilPorCI(ci);
+
+    const scriptConfig = document.createElement("script");
+    scriptConfig.src = `conf/config${lang}.json`;
+    scriptConfig.onload = () => {
+        cargarConfiguracionPerfil(lang);
+        cargarPerfilPorCI(ci);
+    };
+    document.head.appendChild(scriptConfig);
 });
