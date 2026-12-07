@@ -1,0 +1,14 @@
+const profile = {
+	"name": "Gabriel Herrera",
+	"description": "Soy estudiante de Computación en la Universidad Central de Venezuela (UCV). Actualmente curso la materia Aplicaciones con Tecnología Internet y me interesa el desarrollo de software, las bases de datos y las redes.",
+	"color": "Rojo",
+	"book": ["Ilíada de Homero"],
+	"music": ["Urbano Latino"],
+	"video_game": ["Destiny 1 y 2", "COD", "GOW", "FIFA"],
+	"language": ["C/C++", "Java", "Python", "Prolog", "Haskell", "SQL"],
+	"email": "jgabrielherrera22@gmail.com",
+	"ci": "30124461",
+	"gender": "masculino",
+	"birth_date": "01/08/2003",
+	"image_ext": ".jpg"
+}
