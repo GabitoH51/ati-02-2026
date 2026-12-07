@@ -91,6 +91,27 @@ function cargarPerfilPorCI(ci) {
     document.head.appendChild(script);
 }
 
+function configurarBuscadorPerfil(lang) {
+    const form = document.getElementById("form-buscador");
+    const input = document.getElementById("input-buscador");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = input.value.trim();
+        const params = new URLSearchParams();
+
+        if (query) {
+            params.set("q", query);
+        }
+        if (lang !== "ES") {
+            params.set("lang", lang);
+        }
+
+        const queryString = params.toString();
+        window.location.href = queryString ? `index.html?${queryString}` : "index.html";
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const lang = obtenerIdioma();
     const params = new URLSearchParams(window.location.search);
@@ -100,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scriptConfig.src = `conf/config${lang}.json`;
     scriptConfig.onload = () => {
         cargarConfiguracionPerfil(lang);
+        configurarBuscadorPerfil(lang);
         cargarPerfilPorCI(ci);
     };
     document.head.appendChild(scriptConfig);

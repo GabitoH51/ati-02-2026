@@ -6,6 +6,13 @@ function obtenerIdioma() {
     return IDIOMAS_VALIDOS.includes(lang) ? lang : "ES";
 }
 
+function normalizarTexto(texto) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
 function cargarConfiguracion(lang) {
     document.documentElement.lang = lang.toLowerCase();
     document.title = config.site.join("");
@@ -35,9 +42,17 @@ function cargarConfiguracion(lang) {
     footer.textContent = config.copyRight;
 }
 
-function mostrarPerfiles(lista, lang) {
+function mostrarPerfiles(lista, lang, query = "") {
     const contenedor = document.getElementById("lista-estudiantes");
     contenedor.innerHTML = "";
+
+    if (lista.length === 0) {
+        const mensaje = document.createElement("p");
+        mensaje.className = "sin-resultados";
+        mensaje.textContent = config.noResults.replace("[query]", query);
+        contenedor.appendChild(mensaje);
+        return;
+    }
 
     lista.forEach((estudiante) => {
         const tarjeta = document.createElement("article");
@@ -74,13 +89,52 @@ function mostrarPerfiles(lista, lang) {
     });
 }
 
+function filtrarPerfiles(query, lang) {
+    const textoLimpio = query.trim();
+
+    if (textoLimpio === "") {
+        mostrarPerfiles(profiles, lang);
+        return;
+    }
+
+    const busquedaNormalizada = normalizarTexto(textoLimpio);
+    const filtrados = profiles.filter((estudiante) =>
+        normalizarTexto(estudiante.name).includes(busquedaNormalizada)
+    );
+
+    mostrarPerfiles(filtrados, lang, textoLimpio);
+}
+
+function configurarBuscador(lang) {
+    const form = document.getElementById("form-buscador");
+    const input = document.getElementById("input-buscador");
+
+    input.addEventListener("input", () => {
+        filtrarPerfiles(input.value, lang);
+    });
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        filtrarPerfiles(input.value, lang);
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const lang = obtenerIdioma();
     const scriptConfig = document.createElement("script");
     scriptConfig.src = `conf/config${lang}.json`;
     scriptConfig.onload = () => {
         cargarConfiguracion(lang);
-        mostrarPerfiles(profiles, lang);
+        configurarBuscador(lang);
+
+        const params = new URLSearchParams(window.location.search);
+        const queryInicial = params.get("q") || "";
+        if (queryInicial) {
+            document.getElementById("input-buscador").value = queryInicial;
+            filtrarPerfiles(queryInicial, lang);
+        } else {
+            mostrarPerfiles(profiles, lang);
+        }
     };
     document.head.appendChild(scriptConfig);
 });
