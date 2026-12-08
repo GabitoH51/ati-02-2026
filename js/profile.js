@@ -27,6 +27,11 @@ function cargarConfiguracionPerfil(lang) {
     const imgPerfilIcono = document.getElementById("img-perfil-icono");
     imgPerfilIcono.alt = config.profile;
 
+    const textoPerfil = document.getElementById("texto-perfil");
+    if (textoPerfil) {
+        textoPerfil.textContent = config.profile;
+    }
+
     const footer = document.getElementById("footer");
     footer.textContent = config.copyRight;
 }
@@ -75,7 +80,7 @@ function mostrarPerfil(datos) {
     document.getElementById("label-lenguajes").textContent = `${config.language}:`;
     document.getElementById("valor-lenguajes").textContent = lenguajes.join(", ");
 
-    const enlaceCorreo = `<a href="mailto:${datos.email}">${datos.email}</a>`;
+    const enlaceCorreo = `<a id="correo" href="mailto:${datos.email}">${datos.email}</a>`;
     document.getElementById("perfil-contacto").innerHTML = config.email.replace("[email]", enlaceCorreo);
 }
 
@@ -112,7 +117,18 @@ function configurarBuscadorPerfil(lang) {
     });
 }
 
+function configurarMenuDesplegable() {
+    const btnMenu = document.getElementById("btn-menu");
+    const header = document.querySelector("header");
+
+    btnMenu.addEventListener("click", () => {
+        header.classList.toggle("menu-abierto");
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+    configurarMenuDesplegable();
+
     const lang = obtenerIdioma();
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "30124461";

@@ -35,6 +35,11 @@ function cargarConfiguracion(lang) {
     const imgPerfilIcono = document.getElementById("img-perfil-icono");
     imgPerfilIcono.alt = config.profile;
 
+    const textoPerfil = document.getElementById("texto-perfil");
+    if (textoPerfil) {
+        textoPerfil.textContent = config.profile;
+    }
+
     const tituloSemestre = document.getElementById("titulo-semestre");
     tituloSemestre.textContent = config.semester;
 
@@ -119,7 +124,18 @@ function configurarBuscador(lang) {
     });
 }
 
+function configurarMenuDesplegable() {
+    const btnMenu = document.getElementById("btn-menu");
+    const header = document.querySelector("header");
+
+    btnMenu.addEventListener("click", () => {
+        header.classList.toggle("menu-abierto");
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+    configurarMenuDesplegable();
+
     const lang = obtenerIdioma();
     const scriptConfig = document.createElement("script");
     scriptConfig.src = `conf/config${lang}.json`;

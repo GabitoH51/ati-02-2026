@@ -87,6 +87,10 @@ header {
     display: block;
 }
 
+.perfil-texto {
+    display: none;
+}
+
 .menu-icono {
     display: none;
     background: none;
@@ -435,4 +439,55 @@ footer {
     .datos-perfil td:first-child {
         width: 46%;
     }
+
+    /* Menú desplegable en pantallas pequeñas, movil y tablet */
+@media (max-width: 768px) {
+    header.menu-abierto {
+        flex-wrap: wrap;
+        row-gap: 1rem;
+    }
+
+    header.menu-abierto .logo {
+        order: 1;
+    }
+
+    header.menu-abierto .menu-icono {
+        order: 2;
+    }
+
+    header.menu-abierto .buscador {
+        display: flex;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    header.menu-abierto .perfil-icono {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        order: 4;
+        width: 100%;
+        height: auto;
+        padding: 0.25rem 0;
+        border-radius: 0;
+        background-color: transparent;
+        overflow: visible;
+        text-decoration: none;
+        color: var(--white);
+        font-size: 1rem;
+    }
+
+    header.menu-abierto .perfil-icono img {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background-color: var(--accent-color);
+    }
+
+    header.menu-abierto .perfil-texto {
+        display: inline;
+    }
+  }
 }
